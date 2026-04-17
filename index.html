@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoBeta</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f3d2e, #000);
+      color: #fff;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      color: #00ff88;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00ff88;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5em;
+      color: #00ff88;
+    }
+
+    .hero p {
+      opacity: 0.8;
+    }
+
+    .btn {
+      background: linear-gradient(45deg, #00ff88, #00cc66);
+      border: none;
+      padding: 15px 30px;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 10px;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00ff88;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      transition: 0.3s;
+      border: 1px solid rgba(0,255,136,0.2);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px rgba(0,255,136,0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .price {
+      font-size: 1.5em;
+      color: #00ff88;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>CryptoBeta</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Mercado</a>
+    <a href="#">Carteira</a>
+    <a href="#">Login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Invista no futuro das criptomoedas</h2>
+  <p>Projeto em fase BETA - interface moderna e rápida</p>
+  <button class="btn">Começar</button>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <h3>Bitcoin</h3>
+    <p class="price" id="btc">$ 0</p>
+  </div>
+
+  <div class="card">
+    <h3>Ethereum</h3>
+    <p class="price" id="eth">$ 0</p>
+  </div>
+
+  <div class="card">
+    <h3>Solana</h3>
+    <p class="price" id="sol">$ 0</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 CryptoBeta - Projeto em teste</p>
+</footer>
+
+<script>
+  function randomPrice() {
+    return (Math.random() * 50000).toFixed(2);
+  }
+
+  function updatePrices() {
+    document.getElementById('btc').innerText = '$ ' + randomPrice();
+    document.getElementById('eth').innerText = '$ ' + randomPrice();
+    document.getElementById('sol').innerText = '$ ' + randomPrice();
+  }
+
+  setInterval(updatePrices, 2000);
+</script>
+
+</body>
+</html>
